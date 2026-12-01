@@ -106,12 +106,13 @@
 
   /* Grids */
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-promo { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: stretch; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .grid-videos-16x9 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
   .grid-videos-9x16 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 820px; }
 
   @media (max-width: 960px) {
-    .grid-2, .grid-3, .grid-videos-16x9 { grid-template-columns: 1fr; }
+    .grid-2, .grid-promo, .grid-3, .grid-videos-16x9 { grid-template-columns: 1fr; }
     .grid-videos-9x16 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 100%; }
   }
   @media (max-width: 600px) {
@@ -191,8 +192,9 @@
     <div class="nav-inner">
       <div class="brand"><span class="brand-dot"></span>Explainer 模板引擎展示</div>
       <div class="nav-links">
+        <a href="#promo">最新宣传片</a>
         <a href="#arch">产品架构图</a>
-        <a href="#videos">实拍样片</a>
+        <a href="#videos">更多样片</a>
         <a href="#proof">跨模板实证</a>
         <button class="btn-copy" id="copyBtn" onclick="copyShareUrl()">复制分享链接</button>
       </div>
@@ -214,6 +216,37 @@
         <div class="metric"><strong>-16 LUFS</strong>默认零 BGM · 专属 SFX 治理</div>
       </div>
     </header>
+
+    <!-- Featured Promo -->
+    <section id="promo" style="padding-top: 12px;">
+      <div class="sec-head">
+        <h2 class="sec-title">最新 · 16:9 横版对外宣传片（60fps） <span class="pill pill-green">14 镜零重复高交互 · 保留真人占位</span></h2>
+        <span class="sec-hint">80.7s · 60fps · 豆包 2.0 配音 + 27 条专属交互 SFX · -16.4 LUFS</span>
+      </div>
+      <div class="grid-promo">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">Explainer · 把讲解放进来，自动变成高交互成片</span>
+            <span class="card-meta">16:9 · 60fps · 原声播放</span>
+          </div>
+          <div class="video-box r16x9">
+            <video controls playsinline webkit-playsinline preload="metadata" poster="./thumbs/00-pv-promo-16x9.jpg" src="./videos/00-pv-promo-16x9-60fps.mp4"></video>
+          </div>
+          <div class="card-foot">全程 14 种不重复高交互视觉形态（锁屏冻结、实时联动、聚合封装、任务派发、搜索联想、红章破误区、拉幕对比、几何交集、3D 排行、通知连击、满高分屏、双端同屏等），保留真人口播占位窗，零 BGM 纯人声 + 专属交互音效。</div>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">14 镜全量接触表（Stage A 0 问题）</span>
+            <span class="card-meta">点击放大逐镜细看</span>
+          </div>
+          <div class="poster-wrap" style="flex:1; display:flex; align-items:center;" onclick="openLb('./posters/00-pv-promo-all14-contact.png', '14 镜全量接触表（16:9 · Stage A 0 问题）')">
+            <img src="./posters/00-pv-promo-all14-contact.png" alt="14镜全量接触表" loading="eager" />
+            <span class="zoom-badge">放大查看 14 镜</span>
+          </div>
+          <div class="card-foot">包含开场右 42.5% 大窗、中后段左 43.75% 分屏、结尾右 42.5% 大窗与 9 镜左下圆窗自动避让。</div>
+        </article>
+      </div>
+    </section>
 
     <!-- Section 1: Posters -->
     <section id="arch">
