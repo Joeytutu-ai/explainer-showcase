@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Explainer 视频模板引擎 · 产品架构与实拍样片展示</title>
+<meta name="description" content="Explainer 四层正交视频模板架构（70% 工程基座复用 × 30% 模板审美独创）、竞品架构对比，以及 60fps 交互微应用、豆包 2.0 配音与真人口播双比例实拍样片。" />
+<meta property="og:title" content="Explainer 视频模板引擎 · 产品架构与实拍样片展示" />
+<meta property="og:description" content="四层正交模板架构 · 四方案竞品对比 · 6 大状态变形交互控件与双比例成片演示" />
+<meta property="og:image" content="./posters/01-explainer-architecture.png" />
+<style>
+  :root {
+    --bg: #070b16;
+    --surface: #10172b;
+    --surface-2: #161f3a;
+    --border: rgba(255,255,255,.09);
+    --border-hi: rgba(114,142,255,.45);
+    --ink: #f4f7ff;
+    --muted: #98a6c8;
+    --accent: #6382ff;
+    --accent-soft: rgba(99,130,255,.16);
+    --gold: #ffe066;
+    --green: #3ddc97;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(1200px 600px at 15% -10%, rgba(77,107,255,.20), transparent 60%),
+                radial-gradient(900px 500px at 85% 0%, rgba(124,77,255,.14), transparent 55%),
+                var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Sticky Top Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(7,11,22,.78);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 999px;
+    background: linear-gradient(135deg, #6b8cff, #a78bfa);
+    box-shadow: 0 0 14px rgba(107,140,255,.7);
+  }
+  .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .nav-links a {
+    font-size: 13px; color: var(--muted); padding: 6px 11px; border-radius: 999px;
+    transition: all .15s ease;
+  }
+  .nav-links a:hover { color: var(--ink); background: rgba(255,255,255,.06); }
+  .btn-copy {
+    font-size: 12px; font-weight: 600; color: #dbe4ff;
+    background: var(--accent-soft); border: 1px solid var(--border-hi);
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .btn-copy:hover { background: rgba(99,130,255,.28); }
+
+  /* Hero */
+  .hero { padding: 48px 0 32px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    color: #b5c6ff; background: var(--accent-soft); border: 1px solid rgba(114,142,255,.25);
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0 0 12px; font-size: clamp(26px, 4vw, 40px);
+    letter-spacing: -.025em; line-height: 1.18;
+  }
+  .hero-desc { max-width: 780px; color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 10px; }
+  .metric {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; font-size: 13px; color: var(--muted);
+  }
+  .metric strong { color: var(--ink); font-weight: 700; margin-right: 4px; }
+
+  /* Sections */
+  section { padding-top: 36px; scroll-margin-top: 68px; }
+  .sec-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .sec-title { margin: 0; font-size: 20px; letter-spacing: -.015em; display: flex; align-items: center; gap: 10px; }
+  .pill {
+    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    background: var(--accent-soft); color: #b5c6ff;
+  }
+  .pill-green { background: rgba(61,220,151,.14); color: var(--green); }
+  .sec-hint { font-size: 13px; color: var(--muted); }
+
+  /* Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .grid-videos-16x9 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+  .grid-videos-9x16 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 820px; }
+
+  @media (max-width: 960px) {
+    .grid-2, .grid-3, .grid-videos-16x9 { grid-template-columns: 1fr; }
+    .grid-videos-9x16 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 14px 64px; }
+    .nav-inner { padding: 10px 14px; }
+    .nav-links a { display: none; }
+    .grid-videos-9x16 { grid-template-columns: 1fr; }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .card:hover { border-color: rgba(130,158,255,.32); }
+  .card-head {
+    padding: 13px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .card-title { font-weight: 600; font-size: 14px; }
+  .card-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .card-foot {
+    padding: 11px 16px; font-size: 12.5px; color: var(--muted);
+    border-top: 1px solid var(--border); background: rgba(255,255,255,.015);
+  }
+  .poster-wrap { position: relative; background: #050811; overflow: hidden; cursor: zoom-in; }
+  .poster-wrap img { width: 100%; display: block; transition: transform .22s ease; }
+  .poster-wrap:hover img { transform: scale(1.012); }
+  .zoom-badge {
+    position: absolute; right: 10px; bottom: 10px;
+    font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
+    background: rgba(7,11,22,.78); color: #dbe4ff; border: 1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(6px);
+  }
+
+  .video-box { background: #000; position: relative; }
+  .video-box.r16x9 { aspect-ratio: 16 / 9; }
+  .video-box.r9x16 { aspect-ratio: 9 / 16; max-height: 560px; margin: 0 auto; width: 100%; }
+  .video-box video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+
+  /* Lightbox */
+  .lb {
+    position: fixed; inset: 0; z-index: 999; display: none; flex-direction: column;
+    background: rgba(4,7,15,.94); backdrop-filter: blur(8px);
+  }
+  .lb.open { display: flex; }
+  .lb-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 20px; border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .lb-actions { display: flex; align-items: center; gap: 8px; }
+  .lb-btn {
+    background: rgba(255,255,255,.08); color: var(--ink); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;
+  }
+  .lb-btn:hover { background: rgba(255,255,255,.15); }
+  .lb-stage {
+    flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center;
+    padding: 20px; cursor: zoom-out;
+  }
+  .lb-stage img {
+    max-width: 96%; max-height: 96%; border-radius: 10px;
+    box-shadow: 0 24px 80px rgba(0,0,0,.65); transition: max-width .18s ease, max-height .18s ease;
+  }
+  .lb-stage.actual { align-items: flex-start; justify-content: flex-start; cursor: grab; }
+  .lb-stage.actual img { max-width: none; max-height: none; }
+
+  footer {
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+    font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span>Explainer 模板引擎展示</div>
+      <div class="nav-links">
+        <a href="#arch">产品架构图</a>
+        <a href="#videos">实拍样片</a>
+        <a href="#proof">跨模板实证</a>
+        <button class="btn-copy" id="copyBtn" onclick="copyShareUrl()">复制分享链接</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Explainer · Motion-MVP Showcase</div>
+      <h1>四层正交视频模板架构与实拍样片</h1>
+      <p class="hero-desc">
+        <strong>70% 工程基座全模板复用</strong>（29 标准控件、人物窗空间避让、16:9/9:16 双比例自适应、9 大主题感知交互微应用）
+        × <strong>30% 模板审美灵魂独创</strong>（色彩材质世界、专属物理动效、转场与音效库）。下方所有架构海报均内嵌真实引擎渲染帧，视频支持桌面与移动端直接流式播放。
+      </p>
+      <div class="metrics">
+        <div class="metric"><strong>29</strong>标准语义控件（含 9 交互微应用）</div>
+        <div class="metric"><strong>0 改动</strong>同份 JSON 跨模板切换</div>
+        <div class="metric"><strong>16:9 / 9:16</strong>人物避让 + 双比例自适应</div>
+        <div class="metric"><strong>-16 LUFS</strong>默认零 BGM · 专属 SFX 治理</div>
+      </div>
+    </header>
+
+    <!-- Section 1: Posters -->
+    <section id="arch">
+      <div class="sec-head">
+        <h2 class="sec-title">一、高清图文产品架构展示板 <span class="pill">点击图片放大 / 100% 原图查看</span></h2>
+        <span class="sec-hint">两张 Retina 高清展示板，含真实渲染实拍帧</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">01 · Explainer 四层正交产品设计架构</span>
+            <span class="card-meta">2200×1580 Retina</span>
+          </div>
+          <div class="poster-wrap" onclick="openLb('./posters/01-explainer-architecture.png', '01 · Explainer 四层正交产品设计架构')">
+            <img src="./posters/01-explainer-architecture.png" alt="Explainer 四层正交产品设计架构" loading="eager" />
+            <span class="zoom-badge">点击高清放大</span>
+          </div>
+          <div class="card-foot">完整呈现「内容输入 / AI 导演 → VideoSpec v1 契约 → 70% 基座通用引擎 → 30% 模板灵魂与 3 级覆写链 → 6-Gate 广播交付」全链路及实拍样例。</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">02 · 四大参考方案架构与八维能力对比</span>
+            <span class="card-meta">2200×1460 Retina</span>
+          </div>
+          <div class="poster-wrap" onclick="openLb('./posters/02-benchmark-comparison.png', '02 · 四大参考方案架构与八维能力对比')">
+            <img src="./posters/02-benchmark-comparison.png" alt="四大参考方案架构与八维能力对比" loading="eager" />
+            <span class="zoom-badge">点击高清放大</span>
+          </div>
+          <div class="card-foot">横向对比 MotionGit、EVA Video Style、FredTalk 与 Explainer 四套方案的底层管线差异，以及模板复用、真人避让、交互灵动度等八维能力矩阵。</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Videos -->
+    <section id="videos">
+      <div class="sec-head">
+        <h2 class="sec-title">二、最新成片与交互控件样片 <span class="pill pill-green">Web 流式秒开 · 原声播放</span></h2>
+        <span class="sec-hint">横屏 16:9（3 条）+ 竖屏 9:16（2 条）</span>
+      </div>
+
+      <div class="grid-videos-16x9">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">6 大状态变形交互控件演示</span>
+            <span class="card-meta">24s · 60fps · 16:9</span>
+          </div>
+          <div class="video-box r16x9">
+            <video controls playsinline webkit-playsinline preload="metadata" poster="./thumbs/01-morph6.jpg" src="./videos/01-morph6-controls-60fps.mp4"></video>
+          </div>
+          <div class="card-foot">展示 lockfreeze、livepreview、codecast、morphpack、dispatch、multidevice 六个反 PPT 三阶段交互微应用。</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">豆包 Seed-TTS 2.0 认知科普（横屏）</span>
+            <span class="card-meta">61.8s · 16:9</span>
+          </div>
+          <div class="video-box r16x9">
+            <video controls playsinline webkit-playsinline preload="metadata" poster="./thumbs/02-doubao-16x9.jpg" src="./videos/02-doubao-tts-16x9.mp4"></video>
+          </div>
+          <div class="card-foot">AI 导演自动拆镜选型 + 豆包 2.0 配音 + 专属 8 音色 SFX + 46px 字幕，-16.5 LUFS 广播响度。</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">真人口播过审样片 v2（横屏）</span>
+            <span class="card-meta">32.2s · 16:9</span>
+          </div>
+          <div class="video-box r16x9">
+            <video controls playsinline webkit-playsinline preload="metadata" poster="./thumbs/04-realvoice-16x9.jpg" src="./videos/04-realvoice-16x9.mp4"></video>
+          </div>
+          <div class="card-foot">hero-opener 42.5% 右半区演播室开场 + STAGE_REGION 自动人物避让，全片 0 遮脸、0 撞字幕。</div>
+        </article>
+      </div>
+
+      <div class="grid-videos-9x16">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">豆包 Seed-TTS 2.0 认知科普（竖屏）</span>
+            <span class="card-meta">61.8s · 9:16</span>
+          </div>
+          <div class="video-box r9x16">
+            <video controls playsinline webkit-playsinline preload="metadata" poster="./thumbs/03-doubao-9x16.jpg" src="./videos/03-doubao-tts-9x16.mp4"></video>
+          </div>
+          <div class="card-foot">同份 VideoSpec 自动重排竖屏版，52px 高亮大字幕 + 底部主锚零重叠。</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">真人口播过审样片 v2（竖屏）</span>
+            <span class="card-meta">32.2s · 9:16</span>
+          </div>
+          <div class="video-box r9x16">
+            <video controls playsinline webkit-playsinline preload="metadata" poster="./thumbs/05-realvoice-9x16.jpg" src="./videos/05-realvoice-9x16.mp4"></video>
+          </div>
+          <div class="card-foot">竖屏原生全屏人物开场 + 动效大字叠层，中段平滑切入图文组件讲解。</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Cross-Template Proof -->
+    <section id="proof">
+      <div class="sec-head">
+        <h2 class="sec-title">三、跨模板复用实证与 3 阶段交互拆解 <span class="pill">同份 JSON 零改动</span></h2>
+        <span class="sec-hint">证明交互控件已彻底下沉基座，而非绑定单套模板</span>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">6 大交互控件 · 3 阶段状态演进</span>
+            <span class="card-meta">t=18% → 52% → 86%</span>
+          </div>
+          <div class="poster-wrap" onclick="openLb('./posters/03-morph6-3phase-strip.png', '6 大交互控件 · 3 阶段状态演进')">
+            <img src="./posters/03-morph6-3phase-strip.png" alt="3阶段拆解" loading="lazy" />
+            <span class="zoom-badge">放大查看</span>
+          </div>
+          <div class="card-foot">每镜都经历「触发操作 → 中段突变 → 终态回执」，彻底告别静态 PPT 飞入飞出。</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">同稿渲染 A · polar-velocity.v1</span>
+            <span class="card-meta">深蓝宝 / 电蓝紫</span>
+          </div>
+          <div class="poster-wrap" onclick="openLb('./posters/04-cross-template-polar-velocity.png', '同稿渲染 A · polar-velocity.v1')">
+            <img src="./posters/04-cross-template-polar-velocity.png" alt="polar-velocity" loading="lazy" />
+            <span class="zoom-badge">放大查看</span>
+          </div>
+          <div class="card-foot">同一份交互控件 Spec 直接渲染为硬核科技视觉语言，Stage A 0 告警。</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">同稿渲染 B · silk-wave.v1</span>
+            <span class="card-meta">暖黑曜 / 琥珀金 · 零串色</span>
+          </div>
+          <div class="poster-wrap" onclick="openLb('./posters/05-cross-template-silk-wave.png', '同稿渲染 B · silk-wave.v1')">
+            <img src="./posters/05-cross-template-silk-wave.png" alt="silk-wave" loading="lazy" />
+            <span class="zoom-badge">放大查看</span>
+          </div>
+          <div class="card-foot">零改稿切换至温润丝绸波浪模板，色板、材质与对比度全部自动适配。</div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>Explainer · motion-mvp 模板引擎展示页</span>
+      <span>提示：点击任意图片可全屏缩放查看原图细节</span>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lb" class="lb" role="dialog" aria-modal="true">
+    <div class="lb-bar">
+      <span id="lb-title" style="font-weight:600"></span>
+      <div class="lb-actions">
+        <button class="lb-btn" id="lb-zoom-btn" onclick="toggleActual()">100% 原图比例</button>
+        <a class="lb-btn" id="lb-dl" download>下载原图</a>
+        <button class="lb-btn" onclick="closeLb()">关闭 (ESC)</button>
+      </div>
+    </div>
+    <div id="lb-stage" class="lb-stage" onclick="if(event.target===this) closeLb()">
+      <img id="lb-img" src="" alt="原图预览" onclick="toggleActual()" />
+    </div>
+  </div>
+
+  <script>
+    function openLb(src, title) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-title').textContent = title;
+      document.getElementById('lb-dl').href = src;
+      document.getElementById('lb-stage').classList.remove('actual');
+      document.getElementById('lb-zoom-btn').textContent = '100% 原图比例';
+      document.getElementById('lb').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb() {
+      document.getElementById('lb').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function toggleActual() {
+      const st = document.getElementById('lb-stage');
+      const isActual = st.classList.toggle('actual');
+      document.getElementById('lb-zoom-btn').textContent = isActual ? '适应屏幕' : '100% 原图比例';
+    }
+    function copyShareUrl() {
+      const btn = document.getElementById('copyBtn');
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          btn.textContent = '已复制链接 ✓';
+          setTimeout(() => btn.textContent = '复制分享链接', 1800);
+        });
+      }
+    }
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  </script>
+</body>
+</html>
